@@ -5,7 +5,7 @@ import type { LocationRow } from "./types";
 export const dynamic = "force-dynamic";
 
 export default async function EngineerDashboardPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   // Middleware already guarantees an authenticated session reaches this
   // route; RLS (see supabase/schema.sql) additionally guarantees this
