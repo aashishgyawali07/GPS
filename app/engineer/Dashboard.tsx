@@ -88,8 +88,7 @@ export default function Dashboard({
 
       {!loadError && rows.length === 0 && (
         <p style={{ color: "var(--muted)" }}>
-          No locations have been shared yet. New entries will appear here
-          automatically.
+          Error: Try again
         </p>
       )}
 

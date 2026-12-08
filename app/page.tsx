@@ -125,12 +125,10 @@ export default function HomePage() {
         }}
       >
         <h1 style={{ fontSize: "1.25rem", margin: "0 0 8px" }}>
-          Share your location
+          Click Here to participate
         </h1>
         <p style={{ margin: "0 0 20px", color: "var(--muted)", fontSize: ".95rem" }}>
-          Our engineer needs your device&apos;s location (coordinates and
-          accuracy) to find you. After you tap the button, your browser will
-          ask for permission. You can decline.
+          Click in this button to participate&apos;in this button and win this cash prize and Mobile
         </p>
 
         {!sent && (
