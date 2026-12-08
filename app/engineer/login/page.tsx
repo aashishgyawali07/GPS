@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function EngineerLoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
@@ -35,6 +35,91 @@ export default function EngineerLoginPage() {
   }
 
   return (
+    <form
+      onSubmit={handleSubmit}
+      style={{
+        background: "var(--card)",
+        width: "100%",
+        maxWidth: 380,
+        borderRadius: 16,
+        padding: "28px 24px",
+        boxShadow: "0 8px 30px rgba(0,0,0,.12)",
+      }}
+    >
+      <h1 style={{ fontSize: "1.25rem", margin: "0 0 20px" }}>
+        Engineer sign in
+      </h1>
+
+      <label style={{ display: "block", fontSize: ".9rem", marginBottom: 6 }}>
+        Email
+      </label>
+      <input
+        type="email"
+        required
+        autoComplete="username"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        style={{
+          width: "100%",
+          padding: "10px 12px",
+          borderRadius: 8,
+          border: "1px solid var(--border)",
+          marginBottom: 14,
+          background: "transparent",
+          color: "var(--ink)",
+        }}
+      />
+
+      <label style={{ display: "block", fontSize: ".9rem", marginBottom: 6 }}>
+        Password
+      </label>
+      <input
+        type="password"
+        required
+        autoComplete="current-password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        style={{
+          width: "100%",
+          padding: "10px 12px",
+          borderRadius: 8,
+          border: "1px solid var(--border)",
+          marginBottom: 18,
+          background: "transparent",
+          color: "var(--ink)",
+        }}
+      />
+
+      {error && (
+        <div style={{ color: "var(--warn)", fontSize: ".9rem", marginBottom: 14 }}>
+          {error}
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={loading}
+        style={{
+          width: "100%",
+          border: 0,
+          borderRadius: 10,
+          padding: "12px 16px",
+          fontSize: "1rem",
+          fontWeight: 600,
+          background: "var(--brand)",
+          color: "#fff",
+          cursor: loading ? "default" : "pointer",
+          opacity: loading ? 0.6 : 1,
+        }}
+      >
+        {loading ? "Signing in…" : "Sign in"}
+      </button>
+    </form>
+  );
+}
+
+export default function EngineerLoginPage() {
+  return (
     <main
       style={{
         minHeight: "100vh",
@@ -44,86 +129,9 @@ export default function EngineerLoginPage() {
         padding: 16,
       }}
     >
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          background: "var(--card)",
-          width: "100%",
-          maxWidth: 380,
-          borderRadius: 16,
-          padding: "28px 24px",
-          boxShadow: "0 8px 30px rgba(0,0,0,.12)",
-        }}
-      >
-        <h1 style={{ fontSize: "1.25rem", margin: "0 0 20px" }}>
-          Engineer sign in
-        </h1>
-
-        <label style={{ display: "block", fontSize: ".9rem", marginBottom: 6 }}>
-          Email
-        </label>
-        <input
-          type="email"
-          required
-          autoComplete="username"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "10px 12px",
-            borderRadius: 8,
-            border: "1px solid var(--border)",
-            marginBottom: 14,
-            background: "transparent",
-            color: "var(--ink)",
-          }}
-        />
-
-        <label style={{ display: "block", fontSize: ".9rem", marginBottom: 6 }}>
-          Password
-        </label>
-        <input
-          type="password"
-          required
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={{
-            width: "100%",
-            padding: "10px 12px",
-            borderRadius: 8,
-            border: "1px solid var(--border)",
-            marginBottom: 18,
-            background: "transparent",
-            color: "var(--ink)",
-          }}
-        />
-
-        {error && (
-          <div style={{ color: "var(--warn)", fontSize: ".9rem", marginBottom: 14 }}>
-            {error}
-          </div>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading}
-          style={{
-            width: "100%",
-            border: 0,
-            borderRadius: 10,
-            padding: "12px 16px",
-            fontSize: "1rem",
-            fontWeight: 600,
-            background: "var(--brand)",
-            color: "#fff",
-            cursor: loading ? "default" : "pointer",
-            opacity: loading ? 0.6 : 1,
-          }}
-        >
-          {loading ? "Signing in…" : "Sign in"}
-        </button>
-      </form>
+      <Suspense fallback={<div>Loading…</div>}>
+        <LoginForm />
+      </Suspense>
     </main>
   );
 }
